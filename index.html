@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adora - Central de Louvor</title>
+  <title>Adora — Central de Louvor</title>
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -289,6 +289,17 @@
               </button>
               <button
                 type="button"
+                onclick="openCustomRequestModal()"
+                class="w-full px-3.5 py-2 text-left text-xs sm:text-sm text-slate-700 hover:bg-slate-50 flex items-center justify-between gap-2 transition"
+              >
+                <span class="flex items-center gap-2">
+                  <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                  <span>Solicitar recurso</span>
+                </span>
+                <span id="user-custom-req-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-emerald-600 text-white rounded-full">1</span>
+              </button>
+              <button
+                type="button"
                 onclick="handleLogout()"
                 class="w-full px-3.5 py-2 text-left text-xs sm:text-sm text-red-600 hover:bg-red-50 flex items-center gap-2 transition"
               >
@@ -520,6 +531,21 @@
         </div>
       </div>
     </main>
+
+    <!-- Rodapé com chamada para funcionalidade sob medida -->
+    <footer class="bg-white border-t border-slate-200 mt-8">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <span>Adora — Central de Louvor</span>
+        <button
+          type="button"
+          onclick="openCustomRequestModal()"
+          class="inline-flex items-center gap-1.5 text-indigo-600 hover:text-indigo-800 font-medium transition"
+        >
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i>
+          <span>Precisa de uma funcionalidade específica? <strong class="underline">Fale conosco...</strong></span>
+        </button>
+      </div>
+    </footer>
   </div>
 
   <!-- ======================================================================= -->
@@ -551,21 +577,21 @@
       <!-- Corpo -->
       <div class="p-5 space-y-4">
         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          O <strong>Adora - Central de Louvor</strong> foi criado para abençoar ministérios de louvor e facilitar a organização dos cultos. Sua contribuição voluntária ajuda a manter os servidores no ar e financiar novas melhorias!
+          O <strong>Adora — Central de Louvor</strong> foi criado para abençoar ministérios de louvor e facilitar a organização dos cultos. Sua contribuição voluntária ajuda a manter os servidores no ar e financiar novas melhorias!
         </p>
 
         <!-- Valores sugeridos -->
         <div class="space-y-2">
           <p class="text-xs font-semibold text-slate-700">Escolha um valor sugerido ou digite na página:</p>
           <div class="grid grid-cols-4 gap-2">
-            <button type="button" onclick="selectDonationAmount(1)" data-donation-amount="1" class="donation-preset-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-orange-500 text-xs sm:text-sm font-bold text-slate-700 hover:text-orange-600 transition">
-              R$ 1
+            <button type="button" onclick="selectDonationAmount(10)" data-donation-amount="10" class="donation-preset-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-orange-500 text-xs sm:text-sm font-bold text-slate-700 hover:text-orange-600 transition">
+              R$ 10
             </button>
-            <button type="button" onclick="selectDonationAmount(2)" data-donation-amount="2" class="donation-preset-btn py-2 px-2 rounded-xl border-2 border-orange-500 bg-orange-50 text-xs sm:text-sm font-bold text-orange-700 transition">
-              R$ 2
+            <button type="button" onclick="selectDonationAmount(25)" data-donation-amount="25" class="donation-preset-btn py-2 px-2 rounded-xl border-2 border-orange-500 bg-orange-50 text-xs sm:text-sm font-bold text-orange-700 transition">
+              R$ 25
             </button>
-            <button type="button" onclick="selectDonationAmount(5)" data-donation-amount="5" class="donation-preset-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-orange-500 text-xs sm:text-sm font-bold text-slate-700 hover:text-orange-600 transition">
-              R$ 5
+            <button type="button" onclick="selectDonationAmount(50)" data-donation-amount="50" class="donation-preset-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-orange-500 text-xs sm:text-sm font-bold text-slate-700 hover:text-orange-600 transition">
+              R$ 50
             </button>
             <button type="button" onclick="selectDonationAmount(0)" data-donation-amount="0" class="donation-preset-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-orange-500 text-xs font-semibold text-slate-600 hover:text-orange-600 transition">
               Outro
@@ -617,6 +643,16 @@
               class="text-xs font-medium text-slate-500 hover:text-slate-800 py-1.5 px-3 rounded-lg hover:bg-slate-100 transition"
             >
               Continuar para o sistema
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 text-center">
+            <button
+              type="button"
+              onclick="closeDonationModal(); openCustomRequestModal();"
+              class="text-[11px] text-slate-500 hover:text-indigo-600 transition"
+            >
+              Precisa de uma funcionalidade específica? <span class="font-semibold underline">Fale conosco</span>
             </button>
           </div>
         </div>
@@ -716,50 +752,189 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- MODAL: GERENCIAR ACESSOS & DUPLICAR CATÁLOGO PARA O GRUPO (ADMIN)       -->
+  <!-- MODAL: SOLICITAR FUNCIONALIDADE ESPECÍFICA (ORÇAMENTO INTERNO)          -->
+  <!-- ======================================================================= -->
+  <div id="modal-custom-request" class="hidden fixed inset-0 z-30 bg-slate-900/55 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xl max-h-[90vh] flex flex-col rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-start justify-between gap-3">
+        <div>
+          <span class="inline-flex items-center gap-1 text-[11px] uppercase tracking-wider font-semibold text-amber-400">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Desenvolvimento sob medida
+          </span>
+          <h2 class="text-base sm:text-lg font-bold mt-0.5">Precisa de uma funcionalidade específica?</h2>
+          <p class="text-xs text-slate-300 mt-0.5">Descreva o que seu ministério precisa. Nossa equipe avalia a viabilidade e responde com o orçamento direto por aqui.</p>
+        </div>
+        <button type="button" onclick="closeCustomRequestModal()" class="text-slate-400 hover:text-white p-1">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Abas internas: Nova Solicitação / Minhas Solicitações -->
+      <div class="grid grid-cols-2 gap-1 p-1.5 bg-slate-100 border-b border-slate-200">
+        <button
+          id="tab-custom-req-new"
+          type="button"
+          onclick="switchCustomRequestTab('new')"
+          class="py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-2xs transition"
+        >
+          Nova solicitação
+        </button>
+        <button
+          id="tab-custom-req-list"
+          type="button"
+          onclick="switchCustomRequestTab('list')"
+          class="py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition inline-flex items-center justify-center gap-1.5"
+        >
+          <span>Minhas solicitações</span>
+          <span id="custom-req-tab-count" class="px-1.5 py-0.2 bg-slate-200 text-slate-700 rounded-full text-[10px]">0</span>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Formulário de envio -->
+        <form id="custom-request-form" class="space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="req-user-name" class="block text-xs font-medium text-slate-700 mb-1">Seu nome <span class="text-red-500">*</span></label>
+              <input
+                id="req-user-name"
+                type="text"
+                required
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+            <div>
+              <label for="req-ministry-name" class="block text-xs font-medium text-slate-700 mb-1">Ministério / Igreja <span class="text-red-500">*</span></label>
+              <input
+                id="req-ministry-name"
+                type="text"
+                required
+                class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="req-title" class="block text-xs font-medium text-slate-700 mb-1">Resumo da funcionalidade <span class="text-red-500">*</span></label>
+            <input
+              id="req-title"
+              type="text"
+              required
+              placeholder="Ex.: Escala de músicos por instrumento, Exportação em PDF com cifras..."
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+          </div>
+
+          <div>
+            <label for="req-description" class="block text-xs font-medium text-slate-700 mb-1">Detalhe como gostaria que funcionasse <span class="text-red-500">*</span></label>
+            <textarea
+              id="req-description"
+              rows="4"
+              required
+              placeholder="Explique o que você precisa no dia a dia, quais campos deveriam aparecer ou como ajudaria sua equipe..."
+              class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            ></textarea>
+          </div>
+
+          <p id="custom-req-error" class="hidden text-xs text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+
+          <div class="flex items-center justify-end gap-2 pt-1">
+            <button type="button" onclick="closeCustomRequestModal()" class="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-lg">
+              Cancelar
+            </button>
+            <button
+              id="btn-submit-custom-req"
+              type="submit"
+              class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white rounded-lg transition"
+            >
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span>Enviar para avaliação</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Lista de solicitações do usuário e respostas do suporte -->
+        <div id="custom-request-history-panel" class="hidden space-y-3">
+          <div id="user-custom-requests-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL: GERENCIAR ACESSOS & ORÇAMENTOS DE FUNCIONALIDADES (ADMIN)        -->
   <!-- ======================================================================= -->
   <div id="modal-admin" class="hidden fixed inset-0 z-30 bg-slate-900/50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-2xl max-h-[90vh] flex flex-col rounded-2xl shadow-xl border border-slate-200 p-5 space-y-4">
+    <div class="bg-white w-full max-w-3xl max-h-[90vh] flex flex-col rounded-2xl shadow-xl border border-slate-200 p-5 space-y-4">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
-          <h2 class="text-base font-semibold text-slate-900">Gerenciar Acessos</h2>
-          <p class="text-xs text-slate-500">Aprove novos grupos, revogue acessos ou envie uma cópia do seu catálogo</p>
+          <h2 class="text-base font-semibold text-slate-900">Painel Administrativo</h2>
+          <p class="text-xs text-slate-500">Gerencie acessos dos grupos e avalie pedidos de funcionalidades sob medida</p>
         </div>
         <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 p-1">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <!-- Ferramenta: Copiar músicas do catálogo atual para outra conta -->
-      <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 space-y-2.5">
-        <div class="flex items-start gap-2">
-          <i data-lucide="copy" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
-          <div>
-            <p class="text-xs font-semibold text-indigo-950">Duplicar meu catálogo para a conta do grupo</p>
-            <p class="text-[11px] text-indigo-800">
-              Copia todas as músicas ativas da sua conta para outra conta cadastrada (sem torná-la administradora).
-            </p>
-          </div>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <select
-            id="clone-target-user-select"
-            class="flex-1 bg-white border border-indigo-300 rounded-lg px-2.5 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-          >
-            <option value="">Selecione a conta de destino...</option>
-          </select>
-          <button
-            id="btn-clone-catalog"
-            type="button"
-            onclick="cloneCatalogToTargetUser()"
-            class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-xs font-semibold rounded-lg transition shrink-0"
-          >
-            Copiar músicas para esta conta
-          </button>
-        </div>
+      <!-- Abas do Admin -->
+      <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl">
+        <button
+          id="admin-tab-users"
+          type="button"
+          onclick="switchAdminTab('users')"
+          class="py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-2xs transition"
+        >
+          Acessos & Catálogo
+        </button>
+        <button
+          id="admin-tab-requests"
+          type="button"
+          onclick="switchAdminTab('requests')"
+          class="py-1.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition inline-flex items-center justify-center gap-1.5"
+        >
+          <span>Solicitações Sob Medida</span>
+          <span id="admin-requests-pending-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-amber-500 text-white rounded-full">0</span>
+        </button>
       </div>
 
-      <div id="admin-users-list" class="overflow-y-auto space-y-2.5 pr-1 flex-1"></div>
+      <!-- Painel 1: Usuários & Clonar Catálogo -->
+      <div id="admin-panel-users" class="overflow-y-auto space-y-3 pr-1 flex-1">
+        <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-start gap-2">
+            <i data-lucide="copy" class="w-4 h-4 text-indigo-600 shrink-0 mt-0.5"></i>
+            <div>
+              <p class="text-xs font-semibold text-indigo-950">Duplicar meu catálogo para a conta do grupo</p>
+              <p class="text-[11px] text-indigo-800">
+                Copia todas as músicas ativas da sua conta para outra conta cadastrada (sem torná-la administradora).
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select
+              id="clone-target-user-select"
+              class="flex-1 bg-white border border-indigo-300 rounded-lg px-2.5 py-2 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="">Selecione a conta de destino...</option>
+            </select>
+            <button
+              id="btn-clone-catalog"
+              type="button"
+              onclick="cloneCatalogToTargetUser()"
+              class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-xs font-semibold rounded-lg transition shrink-0"
+            >
+              Copiar músicas para esta conta
+            </button>
+          </div>
+        </div>
+
+        <div id="admin-users-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Painel 2: Avaliação e Orçamento de Funcionalidades Sob Medida -->
+      <div id="admin-panel-requests" class="hidden overflow-y-auto space-y-3 pr-1 flex-1">
+        <div id="admin-requests-list" class="space-y-3"></div>
+      </div>
 
       <div class="flex justify-end pt-2 border-t border-slate-100">
         <button type="button" onclick="closeAdminModal()" class="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-lg">
@@ -1230,6 +1405,8 @@
     let currentUser = null;
     let currentProfile = null;
     let allProfilesForAdmin = [];
+    let userCustomRequests = [];
+    let adminCustomRequests = [];
     let songs = [];
     let setlists = [];
     let setlistSongs = [];
@@ -1477,6 +1654,7 @@
       });
 
       document.getElementById('my-profile-form').addEventListener('submit', handleSaveMyProfile);
+      document.getElementById('custom-request-form').addEventListener('submit', handleCustomRequestSubmit);
       document.getElementById('btn-confirm-action').addEventListener('click', executeToggleArchive);
 
       document.getElementById('login-form').addEventListener('submit', handleLoginSubmit);
@@ -1497,6 +1675,7 @@
         if (e.key === 'Escape') {
           closeUserMenu();
           closeDonationModal();
+          closeCustomRequestModal();
           closeMyProfileModal();
           closeSongModal();
           closeConfirmModal();
@@ -1522,7 +1701,8 @@
           !document.getElementById('modal-setlist-detail').classList.contains('hidden') ||
           !document.getElementById('modal-admin').classList.contains('hidden') ||
           !document.getElementById('modal-my-profile').classList.contains('hidden') ||
-          !document.getElementById('modal-donation').classList.contains('hidden');
+          !document.getElementById('modal-donation').classList.contains('hidden') ||
+          !document.getElementById('modal-custom-request').classList.contains('hidden');
 
         if (anyModalOpen) return;
 
@@ -1846,8 +2026,10 @@
 
       showAppShell();
       await fetchAllData();
+      fetchUserCustomRequests();
       if (profile.is_admin) {
         fetchAdminProfiles();
+        fetchAdminCustomRequests();
       }
     }
 
@@ -1959,10 +2141,7 @@
       if (error) return;
       allProfilesForAdmin = data || [];
 
-      const pendingCount = allProfilesForAdmin.filter(p => p.status === 'pending').length;
-      const badge = document.getElementById('admin-pending-badge');
-      badge.textContent = String(pendingCount);
-      badge.classList.toggle('hidden', pendingCount === 0);
+      updateAdminTopBadges();
 
       const cloneSelect = document.getElementById('clone-target-user-select');
       if (cloneSelect) {
@@ -1982,10 +2161,340 @@
       }
     }
 
+
+    // =========================================================================
+    // SOLICITAÇÃO DE FUNCIONALIDADE ESPECÍFICA & ORÇAMENTO INTERNO
+    // =========================================================================
+    function updateAdminTopBadges() {
+      const pendingUsers = allProfilesForAdmin.filter(p => p.status === 'pending').length;
+      const pendingReqs = adminCustomRequests.filter(r => r.status === 'pending').length;
+      const totalPending = pendingUsers + pendingReqs;
+
+      const topBadge = document.getElementById('admin-pending-badge');
+      if (topBadge) {
+        topBadge.textContent = String(totalPending);
+        topBadge.classList.toggle('hidden', totalPending === 0);
+      }
+
+      const reqTabBadge = document.getElementById('admin-requests-pending-badge');
+      if (reqTabBadge) {
+        reqTabBadge.textContent = String(pendingReqs);
+        reqTabBadge.classList.toggle('hidden', pendingReqs === 0);
+      }
+    }
+
+    function openCustomRequestModal(initialTab = 'new') {
+      closeUserMenu();
+      document.getElementById('custom-req-error').classList.add('hidden');
+      document.getElementById('req-user-name').value = currentProfile?.full_name || '';
+      document.getElementById('req-ministry-name').value = currentProfile?.ministry_name || '';
+      document.getElementById('req-title').value = '';
+      document.getElementById('req-description').value = '';
+
+      switchCustomRequestTab(initialTab);
+      document.getElementById('modal-custom-request').classList.remove('hidden');
+      fetchUserCustomRequests();
+      lucide.createIcons();
+    }
+
+    function closeCustomRequestModal() {
+      document.getElementById('modal-custom-request').classList.add('hidden');
+    }
+
+    function switchCustomRequestTab(tab) {
+      const isNew = tab === 'new';
+      const activeCls = 'py-1.5 text-xs font-semibold rounded-lg bg-white text-slate-900 shadow-2xs transition';
+      const inactiveCls = 'py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+
+      document.getElementById('tab-custom-req-new').className = isNew ? activeCls : inactiveCls;
+      document.getElementById('tab-custom-req-list').className = `${!isNew ? activeCls : inactiveCls} inline-flex items-center justify-center gap-1.5`;
+
+      document.getElementById('custom-request-form').classList.toggle('hidden', !isNew);
+      document.getElementById('custom-request-history-panel').classList.toggle('hidden', isNew);
+
+      if (!isNew) {
+        renderUserCustomRequests();
+      }
+    }
+
+    async function fetchUserCustomRequests() {
+      if (!supabaseClient || !currentUser) return;
+      const { data, error } = await supabaseClient
+        .from('custom_feature_requests')
+        .select('*')
+        .eq('user_id', currentUser.id)
+        .order('created_at', { ascending: false });
+
+      if (error) return;
+      userCustomRequests = data || [];
+
+      const countEl = document.getElementById('custom-req-tab-count');
+      if (countEl) countEl.textContent = String(userCustomRequests.length);
+
+      const answeredCount = userCustomRequests.filter(r => r.status === 'quoted' || r.status === 'approved').length;
+      const userBadge = document.getElementById('user-custom-req-badge');
+      if (userBadge) {
+        userBadge.textContent = String(answeredCount);
+        userBadge.classList.toggle('hidden', answeredCount === 0);
+      }
+
+      if (!document.getElementById('custom-request-history-panel').classList.contains('hidden')) {
+        renderUserCustomRequests();
+      }
+    }
+
+    async function handleCustomRequestSubmit(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('custom-req-error');
+      const btn = document.getElementById('btn-submit-custom-req');
+      errBox.classList.add('hidden');
+
+      const userName = document.getElementById('req-user-name').value.trim();
+      const ministryName = document.getElementById('req-ministry-name').value.trim();
+      const title = document.getElementById('req-title').value.trim();
+      const description = document.getElementById('req-description').value.trim();
+
+      if (!userName || !ministryName || !title || !description) {
+        errBox.textContent = 'Preencha todos os campos obrigatórios.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerHTML = '<span>Enviando...</span>';
+
+      const { data, error } = await supabaseClient
+        .from('custom_feature_requests')
+        .insert({
+          user_id: currentUser.id,
+          user_name: userName,
+          ministry_name: ministryName,
+          user_email: currentUser.email,
+          title,
+          description,
+          status: 'pending'
+        })
+        .select('*')
+        .single();
+
+      btn.disabled = false;
+      btn.innerHTML = '<i data-lucide="send" class="w-3.5 h-3.5"></i><span>Enviar para avaliação</span>';
+      lucide.createIcons();
+
+      if (error) {
+        errBox.textContent = 'Erro ao enviar solicitação. Verifique se executou o SQL da tabela "custom_feature_requests" no Supabase.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      userCustomRequests = [data, ...userCustomRequests];
+      document.getElementById('req-title').value = '';
+      document.getElementById('req-description').value = '';
+      switchCustomRequestTab('list');
+      fetchUserCustomRequests();
+      if (currentProfile?.is_admin) fetchAdminCustomRequests();
+      showSuccess('Solicitação enviada! Você acompanhará a avaliação e o orçamento por aqui.');
+    }
+
+    function getCustomRequestStatusBadge(status) {
+      if (status === 'quoted') {
+        return '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Orçamento disponível</span>';
+      }
+      if (status === 'approved') {
+        return '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">Aprovada / Em desenvolvimento</span>';
+      }
+      if (status === 'completed') {
+        return '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-800 text-white">Concluída</span>';
+      }
+      if (status === 'declined') {
+        return '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-red-50 text-red-700 border border-red-200">Inviável no momento</span>';
+      }
+      return '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">Em análise pelo suporte</span>';
+    }
+
+    function renderUserCustomRequests() {
+      const container = document.getElementById('user-custom-requests-list');
+      if (!userCustomRequests.length) {
+        container.innerHTML = '<p class="text-xs sm:text-sm text-slate-500 text-center py-8">Você ainda não enviou nenhuma solicitação de funcionalidade.</p>';
+        return;
+      }
+
+      container.innerHTML = userCustomRequests.map(req => {
+        const createdBR = req.created_at ? new Date(req.created_at).toLocaleDateString('pt-BR') : '';
+        const hasQuote = req.quoted_price !== null && req.quoted_price !== undefined && req.quoted_price !== '';
+        const formattedPrice = hasQuote
+          ? Number(req.quoted_price).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+          : '';
+
+        return `
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900">${escapeHtml(req.title)}</h3>
+              ${getCustomRequestStatusBadge(req.status)}
+            </div>
+            <p class="text-xs text-slate-600 whitespace-pre-line leading-relaxed">${escapeHtml(req.description)}</p>
+            <p class="text-[11px] text-slate-400">Enviada em ${createdBR} • ${escapeHtml(req.ministry_name || '')}</p>
+
+            ${(req.admin_reply || hasQuote) ? `
+              <div class="mt-2 bg-white border border-indigo-200 rounded-xl p-3 space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-700">Resposta do Suporte</span>
+                  ${hasQuote ? `<span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">Investimento: ${formattedPrice}</span>` : ''}
+                </div>
+                ${req.admin_reply ? `<p class="text-xs text-slate-700 whitespace-pre-line leading-relaxed">${escapeHtml(req.admin_reply)}</p>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function switchAdminTab(tab) {
+      const isUsers = tab === 'users';
+      const activeCls = 'py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-2xs transition';
+      const inactiveCls = 'py-1.5 text-xs sm:text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+
+      document.getElementById('admin-tab-users').className = isUsers ? activeCls : inactiveCls;
+      document.getElementById('admin-tab-requests').className = `${!isUsers ? activeCls : inactiveCls} inline-flex items-center justify-center gap-1.5`;
+
+      document.getElementById('admin-panel-users').classList.toggle('hidden', !isUsers);
+      document.getElementById('admin-panel-requests').classList.toggle('hidden', isUsers);
+
+      if (!isUsers) {
+        fetchAdminCustomRequests();
+      }
+    }
+
+    async function fetchAdminCustomRequests() {
+      if (!supabaseClient || !currentProfile?.is_admin) return;
+      const { data, error } = await supabaseClient
+        .from('custom_feature_requests')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (error) return;
+      adminCustomRequests = data || [];
+      updateAdminTopBadges();
+      renderAdminCustomRequests();
+    }
+
+    function renderAdminCustomRequests() {
+      const container = document.getElementById('admin-requests-list');
+      if (!container) return;
+
+      if (!adminCustomRequests.length) {
+        container.innerHTML = '<p class="text-sm text-slate-500 text-center py-8">Nenhuma solicitação sob medida recebida ainda.</p>';
+        return;
+      }
+
+      container.innerHTML = adminCustomRequests.map(req => {
+        const createdBR = req.created_at ? new Date(req.created_at).toLocaleDateString('pt-BR') : '';
+        const priceVal = req.quoted_price !== null && req.quoted_price !== undefined ? req.quoted_price : '';
+
+        return `
+          <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/60 space-y-3">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-slate-900">${escapeHtml(req.title)}</h3>
+                <p class="text-xs text-slate-600">
+                  <strong>${escapeHtml(req.user_name || 'Usuário')}</strong> • ${escapeHtml(req.ministry_name || 'Sem grupo')} (${escapeHtml(req.user_email || '')}) • ${createdBR}
+                </p>
+              </div>
+              ${getCustomRequestStatusBadge(req.status)}
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-lg p-2.5 text-xs text-slate-700 whitespace-pre-line">
+              ${escapeHtml(req.description)}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Status da avaliação</label>
+                <select
+                  id="admin-req-status-${req.id}"
+                  class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800"
+                >
+                  <option value="pending" ${req.status === 'pending' ? 'selected' : ''}>Em análise</option>
+                  <option value="quoted" ${req.status === 'quoted' ? 'selected' : ''}>Viável — Orçamento enviado</option>
+                  <option value="approved" ${req.status === 'approved' ? 'selected' : ''}>Aprovada / Em desenvolvimento</option>
+                  <option value="completed" ${req.status === 'completed' ? 'selected' : ''}>Concluída e entregue</option>
+                  <option value="declined" ${req.status === 'declined' ? 'selected' : ''}>Inviável no momento</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 mb-1">Valor do orçamento (R$)</label>
+                <input
+                  id="admin-req-price-${req.id}"
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  value="${escapeHtml(String(priceVal))}"
+                  placeholder="Ex.: 150.00 (opcional)"
+                  class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Resposta para o usuário dentro da plataforma</label>
+              <textarea
+                id="admin-req-reply-${req.id}"
+                rows="2"
+                placeholder="Informe se é possível implementar, o prazo estimado e detalhes do valor..."
+                class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs text-slate-800"
+              >${escapeHtml(req.admin_reply || '')}</textarea>
+            </div>
+
+            <div class="flex justify-end">
+              <button
+                type="button"
+                onclick="saveAdminCustomRequestReply('${req.id}')"
+                class="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-lg transition"
+              >
+                Salvar avaliação e responder
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function saveAdminCustomRequestReply(requestId) {
+      const statusEl = document.getElementById(`admin-req-status-${requestId}`);
+      const priceEl = document.getElementById(`admin-req-price-${requestId}`);
+      const replyEl = document.getElementById(`admin-req-reply-${requestId}`);
+
+      const newStatus = statusEl ? statusEl.value : 'pending';
+      const rawPrice = priceEl ? priceEl.value.trim() : '';
+      const parsedPrice = rawPrice === '' ? null : Number(rawPrice);
+      const adminReply = replyEl ? replyEl.value.trim() : '';
+
+      const { error } = await supabaseClient
+        .from('custom_feature_requests')
+        .update({
+          status: newStatus,
+          quoted_price: Number.isFinite(parsedPrice) ? parsedPrice : null,
+          admin_reply: adminReply || null,
+          replied_at: new Date().toISOString()
+        })
+        .eq('id', requestId);
+
+      if (error) {
+        showError('Erro ao salvar resposta da solicitação.');
+        return;
+      }
+
+      showSuccess('Avaliação e orçamento enviados para o usuário na plataforma!');
+      await fetchAdminCustomRequests();
+      await fetchUserCustomRequests();
+    }
+
     function openAdminModal() {
+      switchAdminTab('users');
       document.getElementById('modal-admin').classList.remove('hidden');
       renderAdminUsersList();
       fetchAdminProfiles();
+      fetchAdminCustomRequests();
     }
 
     function closeAdminModal() {
