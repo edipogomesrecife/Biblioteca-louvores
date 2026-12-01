@@ -319,6 +319,19 @@
             <i data-lucide="heart" class="w-4 h-4 fill-white"></i>
             <span>Doe</span>
           </button>
+
+          <!-- Botão em destaque na barra principal: Funcionalidade específica -->
+          <button
+            id="btn-header-custom-request"
+            type="button"
+            onclick="openCustomRequestModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-amber-50/90 hover:bg-amber-100/80 border border-amber-200/90 rounded-xl transition"
+          >
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500 shrink-0"></i>
+            <span class="hidden md:inline">Precisa de uma funcionalidade específica?</span>
+            <span class="font-semibold text-indigo-700 underline">Fale conosco...</span>
+            <span id="header-custom-req-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-emerald-600 text-white rounded-full">1</span>
+          </button>
         </div>
       </div>
     </header>
@@ -646,15 +659,6 @@
             </button>
           </div>
 
-          <div class="pt-2 border-t border-slate-100 text-center">
-            <button
-              type="button"
-              onclick="closeDonationModal(); openCustomRequestModal();"
-              class="text-[11px] text-slate-500 hover:text-indigo-600 transition"
-            >
-              Precisa de uma funcionalidade específica? <span class="font-semibold underline">Fale conosco</span>
-            </button>
-          </div>
         </div>
       </div>
     </div>
@@ -2232,11 +2236,13 @@
       if (countEl) countEl.textContent = String(userCustomRequests.length);
 
       const answeredCount = userCustomRequests.filter(r => r.status === 'quoted' || r.status === 'approved').length;
-      const userBadge = document.getElementById('user-custom-req-badge');
-      if (userBadge) {
-        userBadge.textContent = String(answeredCount);
-        userBadge.classList.toggle('hidden', answeredCount === 0);
-      }
+      ['user-custom-req-badge', 'header-custom-req-badge'].forEach(badgeId => {
+        const badgeEl = document.getElementById(badgeId);
+        if (badgeEl) {
+          badgeEl.textContent = String(answeredCount);
+          badgeEl.classList.toggle('hidden', answeredCount === 0);
+        }
+      });
 
       if (!document.getElementById('custom-request-history-panel').classList.contains('hidden')) {
         renderUserCustomRequests();
