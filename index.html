@@ -597,14 +597,14 @@
         <div class="space-y-2">
           <p class="text-xs font-semibold text-slate-700">Escolha um valor sugerido ou digite na página:</p>
           <div class="grid grid-cols-4 gap-2">
+            <button type="button" onclick="selectDonationAmount(2)" data-donation-amount="2" class="donation-preset-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-orange-500 text-xs sm:text-sm font-bold text-slate-700 hover:text-orange-600 transition">
+              R$ 2
+            </button>
+            <button type="button" onclick="selectDonationAmount(5)" data-donation-amount="5" class="donation-preset-btn py-2 px-2 rounded-xl border-2 border-orange-500 bg-orange-50 text-xs sm:text-sm font-bold text-orange-700 transition">
+              R$ 5
+            </button>
             <button type="button" onclick="selectDonationAmount(10)" data-donation-amount="10" class="donation-preset-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-orange-500 text-xs sm:text-sm font-bold text-slate-700 hover:text-orange-600 transition">
               R$ 10
-            </button>
-            <button type="button" onclick="selectDonationAmount(25)" data-donation-amount="25" class="donation-preset-btn py-2 px-2 rounded-xl border-2 border-orange-500 bg-orange-50 text-xs sm:text-sm font-bold text-orange-700 transition">
-              R$ 25
-            </button>
-            <button type="button" onclick="selectDonationAmount(50)" data-donation-amount="50" class="donation-preset-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-orange-500 text-xs sm:text-sm font-bold text-slate-700 hover:text-orange-600 transition">
-              R$ 50
             </button>
             <button type="button" onclick="selectDonationAmount(0)" data-donation-amount="0" class="donation-preset-btn py-2 px-2 rounded-xl border border-slate-200 hover:border-orange-500 text-xs font-semibold text-slate-600 hover:text-orange-600 transition">
               Outro
@@ -612,17 +612,10 @@
           </div>
         </div>
 
-        <!-- Meios aceitos -->
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2 text-xs text-slate-600">
-          <div class="flex items-center gap-2">
-            <i data-lucide="qr-code" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-            <span><strong>Pix</strong> instantâneo</span>
-          </div>
-          <span class="text-slate-300">|</span>
-          <div class="flex items-center gap-2">
-            <i data-lucide="credit-card" class="w-4 h-4 text-indigo-600 shrink-0"></i>
-            <span><strong>Cartão de Crédito</strong></span>
-          </div>
+        <!-- Meio aceito -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-center gap-2 text-xs text-slate-600">
+          <i data-lucide="qr-code" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+          <span>Pagamento via <strong>Pix</strong> instantâneo</span>
         </div>
 
         <!-- Ação Principal LivePix -->
@@ -636,7 +629,7 @@
             class="w-full py-3 px-4 bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white text-sm font-bold rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2"
           >
             <i data-lucide="heart" class="w-4 h-4 fill-white"></i>
-            <span id="btn-livepix-donate-label">Doar R$ 25 via Pix ou Cartão</span>
+            <span id="btn-livepix-donate-label">Doar R$ 5 via Pix</span>
             <i data-lucide="external-link" class="w-4 h-4 opacity-90"></i>
           </a>
 
@@ -1921,7 +1914,7 @@
     }
 
     function openDonationModal() {
-      selectDonationAmount(25);
+      selectDonationAmount(5);
       document.getElementById('modal-donation').classList.remove('hidden');
       lucide.createIcons();
     }
@@ -1946,8 +1939,8 @@
       if (linkEl) linkEl.href = LIVEPIX_DONATION_URL;
       if (labelEl) {
         labelEl.textContent = amount > 0
-          ? `Doar R$ ${amount} via Pix ou Cartão`
-          : 'Escolher valor no LivePix (Pix ou Cartão)';
+          ? `Doar R$ ${amount} via Pix`
+          : 'Escolher valor no LivePix (Pix)';
       }
     }
 
